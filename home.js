@@ -1,0 +1,13 @@
+const rail=document.querySelector('#site-rail'),cards=[...rail.querySelectorAll('.site-card')],previous=document.querySelector('#previous'),next=document.querySelector('#next'),position=document.querySelector('#position'),count=document.querySelector('#result-count');
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const visible=()=>cards.filter(c=>!c.hidden);
+function nearest(){const list=visible(),left=rail.getBoundingClientRect().left+parseFloat(getComputedStyle(rail).paddingLeft);return list.reduce((best,c,i)=>Math.abs(c.getBoundingClientRect().left-left)<Math.abs(list[best].getBoundingClientRect().left-left)?i:best,0)}
+function update(){const list=visible(),n=nearest();position.textContent=`${String(n+1).padStart(2,'0')} / ${String(list.length).padStart(2,'0')}`;previous.disabled=rail.scrollLeft<3;next.disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-3;count.textContent=`共 ${list.length} 個網站`}
+function go(delta){const list=visible(),index=Math.max(0,Math.min(list.length-1,nearest()+delta));rail.scrollTo({left:rail.scrollLeft+list[index].getBoundingClientRect().left-rail.getBoundingClientRect().left-parseFloat(getComputedStyle(rail).paddingLeft),behavior:reduced()?'instant':'smooth'})}
+previous.onclick=()=>go(-1);next.onclick=()=>go(1);rail.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);
+rail.addEventListener('keydown',e=>{if(e.target!==rail)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(e.key==='ArrowRight'?1:-1)}});
+document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));cards.forEach(c=>c.hidden=button.dataset.filter!=='all'&&c.dataset.category!==button.dataset.filter);rail.scrollTo({left:0,behavior:'instant'});update()}));
+let drag=null,suppress=false;
+rail.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;drag={x:e.clientX,left:rail.scrollLeft,moved:false};suppress=false});
+rail.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>7)drag.moved=true;if(drag.moved){e.preventDefault();rail.classList.add('dragging');rail.scrollLeft=drag.left-dx;suppress=true}});
+window.addEventListener('pointerup',()=>{drag=null;rail.classList.remove('dragging')});window.addEventListener('blur',()=>{drag=null;rail.classList.remove('dragging')});rail.addEventListener('pointercancel',()=>{drag=null;rail.classList.remove('dragging')});rail.addEventListener('click',e=>{if(suppress){e.preventDefault();suppress=false}},true);rail.addEventListener('dragstart',e=>e.preventDefault());update();
