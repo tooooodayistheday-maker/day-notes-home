@@ -19,7 +19,7 @@ SITES = {
  'vote': ('台灣選舉與公共議題指南','查閱台灣選舉候選人與公共議題資料，閱讀環評、地方治理與產業專題，保留來源與查核界線。'),
  'room': ('這個房間，有點不對','大家來找碴：探索不同主題的原創房間，找出五處差異，體驗計時、線索與立體房間遊戲。'),
  'python': ('每天一點 Python','以繁體中文學習 Python 與資料分析，閱讀可執行程式、逐行解釋、練習與公開示例資料。'),
- 'home': ('日常的非常好奇','從詞彙、河狸、真實案件與公共議題，到 Python 學習和房間找碴，探索日常的非常好奇。'),
+ 'home': ('日常的非常好奇','閱讀原創方法筆記，使用轉傳檢核與資料分組練習；從詞彙、觀察與程式問題，走進七個主題網站。'),
 }
 E=lambda s:html.escape(str(s),quote=True)
 TRACKING=''
@@ -100,6 +100,10 @@ def build(root):
  if key not in SITES:key='home'
  assert host.endswith('tooooodayistheday.com'),host
  base='https://'+host+'/';site,default=SITES[key]
+ original_info={}
+ if key=='home':
+  from build_content import build as build_original_content
+  original_info=build_original_content(root)
  head=BeautifulSoup((root/'index.html').read_text('utf8'),'html.parser').head
  tracking=[]
  for tag in head.select('script'):
@@ -109,6 +113,7 @@ def build(root):
    tag['src']=urljoin(base,src);tracking.append(str(tag))
  TRACKING=''.join(tracking)
  info=reading_pages(root,key,base)
+ info.update(original_info)
  # Existing case articles already have server-readable body and original evidence.
  if key=='crime':
   for row in json.loads((root/'cases.json').read_text('utf8'))['data']:
