@@ -27,8 +27,7 @@ function card([r,i]){
  a.href=r.key+'.html'+(i===null?'':'#n'+(i+1));
  const meta=el('div');meta.append(el('span',cats[r.cat],'tag'),el('time',r.date+'　'+r.time));
  const [title,body]=r.items[i??0];
- const summary=i===null?r.items.slice(1,4).map(t=>t[0]).join('、'):body;
- a.append(meta,el('h3',title),el('p',summary),el('b',i===null?'閱讀全期 '+r.items.length+' 則 →':'閱讀第 '+(i+1)+' 則 →'));
+ a.append(meta,el('h3',title),el('p',body),el('b',i===null?'閱讀全期 '+r.items.length+' 則 →':'閱讀第 '+(i+1)+' 則 →'));
  return a;
 }
 function show(start){
