@@ -7,6 +7,9 @@
     text:link.querySelector('.subject'), tiles:link.querySelector('.tiles')
   }));
   const pages = Math.max(...rows.map(row => row.titles.length));
+  if (!rows.length) return;
+  const stops = board.querySelector('.stops');
+  for (let i=0;i<pages;i++) stops.append(document.createElement('i'));
   const controls = board.querySelector('.transport');
   const [previous,next] = controls.querySelectorAll('button');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -63,6 +66,7 @@
       row.link.setAttribute('href',row.href+'#n'+(item+1));
     });
     current = index;
+    Array.from(stops.children).forEach((s,i) => s.classList.toggle('current',i===index));
     board.querySelector('.position').textContent = pad(index+1)+' / '+pad(pages);
     if (animate) cleanup = setTimeout(settle, 550+rows.length*125+16*Math.max(...rows.map(r=>r.layouts[0].length)));
   }
