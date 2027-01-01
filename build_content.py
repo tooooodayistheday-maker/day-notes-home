@@ -1,6 +1,6 @@
 """Build original on-domain reading guides and useful, local-only exercises."""
 from pathlib import Path
-import html,json,re
+import html,json
 
 DAY='2026-12-24'
 E=lambda s:html.escape(s,quote=True)
@@ -105,12 +105,6 @@ def build(root):
   p=root/route;p.parent.mkdir(exist_ok=True);p.write_bytes(body.encode('utf8'))
   meta[route]={'datePublished':DAY,'dateModified':DAY,'description':row['summary'],'articleSection':row['category']}
  cards=''.join(f'<article class="reading-card"><p class="label">{E(row["category"])} / {i:02}</p><h3><a href="read/{row["id"]}.html">{E(row["title"])}</a></h3><p>{E(row["summary"])}</p><a class="read-more" href="read/{row["id"]}.html">讀這篇與練習 →</a></article>' for i,row in enumerate(GUIDES,1))
- block=f'''<!-- ORIGINAL-READING-START --><section id="original-reading" class="original-reading"><div class="reading-heading"><p class="kicker">READ, TRY, AND EXPLAIN</p><h2>先在這裡讀一篇，<br>把好奇變成自己的方法。</h2><p>四份原創方法筆記，搭配可以實際操作的閱讀檢核、筆記與資料練習。閱讀不必先跳到別站，也不用註冊。</p></div><div class="original-grid">{cards}</div><p><a href="reading.html">閱讀完整目錄 →</a></p></section><!-- ORIGINAL-READING-END -->'''
- p=root/'index.html';s=p.read_text('utf8')
- if '<!-- ORIGINAL-READING-START -->' in s:s=re.sub(r'<!-- ORIGINAL-READING-START -->.*?<!-- ORIGINAL-READING-END -->',lambda m:block,s,flags=re.S)
- else:s=s.replace('<section id="websites"',block+'<section id="websites"',1)
- if block not in s:raise ValueError('Reading block insertion failed')
- p.write_bytes(s.encode('utf8'))
  index=f'''<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>閱讀方法與練習｜日常的非常好奇</title><link rel="stylesheet" href="content.css"><script src="analytics.js?v=1" defer></script></head><body><header><a class="brand" href="./">日常的非常好奇</a><nav aria-label="主要導覽"><a href="#reading-list">完整目錄</a><a href="editorial.html">編輯說明</a><a href="publisher.html">關於與聯絡</a></nav></header><main class="wide"><p class="label">ORIGINAL READING</p><h1>閱讀方法與練習</h1><p class="intro">從閱讀消息、理解詞彙、觀察畫面，到定義資料問題。每篇都提供一個可以帶走的方法；範例與事實整理分開標示。</p><div id="reading-list" class="original-grid">{cards}</div><p>想照順序閱讀，可以從第一篇開始，沿著文末的上一篇與下一篇前進；也可以依今天的問題選一篇。</p><p><a href="./#websites">八個主題網站 →</a></p></main><footer><a href="./">首頁</a><a href="editorial.html">編輯與更正</a><a href="privacy.html">隱私權</a></footer></body></html>'''
  (root/'reading.html').write_bytes(index.encode('utf8'))
  return meta
