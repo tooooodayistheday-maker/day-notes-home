@@ -19,7 +19,7 @@ SITES = {
  'vote': ('台灣選舉與公共議題指南','查閱台灣選舉候選人與公共議題資料，閱讀環評、地方治理與產業專題，保留來源與查核界線。'),
  'room': ('這個房間，有點不對','大家來找碴：探索不同主題的原創房間，找出五處差異，體驗計時、線索與立體房間遊戲。'),
  'python': ('每天一點 Python','以繁體中文學習 Python 與資料分析，閱讀可執行程式、逐行解釋、練習與公開示例資料。'),
- 'home': ('日常的非常好奇','閱讀原創方法筆記，使用轉傳檢核與資料分組練習；從詞彙、觀察與程式問題，走進七個主題網站。'),
+ 'home': ('日常的非常好奇','閱讀原創方法筆記，使用轉傳檢核與資料分組練習；從詞彙、觀察與程式問題，走進八個主題網站。'),
 }
 E=lambda s:html.escape(str(s),quote=True)
 TRACKING=''
@@ -125,6 +125,9 @@ def build(root):
  docs=[]
  for path in sorted(root.rglob('*.html')):
   rel=path.relative_to(root).as_posix()
+  if key=='home' and rel.startswith('news/'):
+   docs.append((public_url(base,Path(rel)),None))
+   continue
   if rel.startswith(excluded) or rel in ('api-test.html','api-docs.html','integration-guide.html'):continue
   s=path.read_text('utf-8');soup=BeautifulSoup(s,'html.parser')
   s=re.sub(r'<!-- SEO-META-START -->.*?<!-- SEO-META-END -->','',s,flags=re.S)
