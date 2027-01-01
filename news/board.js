@@ -8,10 +8,10 @@
   }));
   const pages = Math.max(...rows.map(row => row.titles.length));
   const controls = board.querySelector('.transport');
-  const [previous,toggle,next] = controls.querySelectorAll('button');
+  const [previous,next] = controls.querySelectorAll('button');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const interval = 9000;
-  let current = 0, paused = false, inView = false, columns = 0;
+  let current = 0, inView = false, columns = 0;
   let timer, cleanup, hovering = false;
   const pad = n => String(n).padStart(2,'0');
   const segmenter = typeof Intl.Segmenter === 'function'
@@ -83,7 +83,7 @@
   }
   function schedule() {
     clearTimeout(timer);
-    if (inView && !document.hidden && !motion.matches && !paused && !hovering &&
+    if (inView && !document.hidden && !motion.matches && !hovering &&
         !document.activeElement?.closest('.train') && pages>1 && board.getClientRects().length)
       timer = setTimeout(()=>move(1,false),interval);
   }
@@ -93,18 +93,9 @@
     if (manual) board.querySelector('.board-status').textContent = '新聞時刻表，第 '+(current+1)+' 頁，共 '+pages+' 頁';
     schedule();
   }
-  function syncControls() {
-    controls.hidden = pages<2;
-    toggle.hidden = motion.matches;
-    toggle.title = paused?'繼續輪播':'暫停輪播';
-    toggle.setAttribute('aria-label',toggle.title);
-    toggle.classList.toggle('paused',paused);
-    toggle.querySelector('path').setAttribute('d',paused?'M6 4v16l13-8Z':'M8 5v14m8-14v14');
-    schedule();
-  }
+  controls.hidden = pages<2;
   previous.onclick = ()=>move(-1);
   next.onclick = ()=>move(1);
-  toggle.onclick = ()=>{ paused=!paused;syncControls(); };
   board.addEventListener('keydown',e=>{
     if (e.key==='ArrowRight'||e.key==='ArrowLeft') {
       e.preventDefault();
@@ -118,11 +109,11 @@
   tracks.onpointerleave = ()=>{hovering=false;schedule();};
   tracks.onfocusin = schedule;
   tracks.onfocusout = schedule;
-  motion.addEventListener('change',()=>{settle();syncControls();});
+  motion.addEventListener('change',()=>{settle();schedule();});
   document.addEventListener('visibilitychange',schedule);
   window.addEventListener('pageshow',schedule);
   resize();
-  syncControls();
+  schedule();
   new ResizeObserver(resize).observe(rows[0].tiles.parentElement);
   new IntersectionObserver(([entry])=>{
     inView=entry.isIntersecting;

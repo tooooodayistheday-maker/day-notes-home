@@ -16,8 +16,6 @@
 .transport{gap:7px}
 .transport button{color:var(--glow);width:42px;height:40px;background:#2c2524;border-radius:4px;border:1px solid #ab8d5c;display:grid;place-items:center;box-shadow:0 2px #1c1716}
 .transport svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.3;stroke-linejoin:round;stroke-linecap:round}
-.transport .toggle svg{stroke-width:3.7}
-.transport .paused svg{stroke-width:1.5;fill:currentColor}
 .position{font:18px/1 Consolas,monospace;margin-right:9px;white-space:pre}
 .board :focus-visible{outline:3px solid #fff;outline-offset:2px;z-index:2}
 .timetable{border:2px solid var(--brass)}
