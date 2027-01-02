@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});</script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5X65M8DP"></script>
+<title>API 串接說明｜每日見聞</title><meta name="description" content="用公開 JSON 查詢每日見聞各專題摘要及歷期內容。">
+<link rel="canonical" href="https://tooooodayistheday.com/news/api-docs.html"><meta property="og:url" content="https://tooooodayistheday.com/news/api-docs.html">
+<meta property="og:title" content="API 串接說明｜每日見聞"><meta property="og:description" content="用公開 JSON 查詢每日見聞各專題摘要及歷期內容。">
+<meta property="og:image" content="https://tooooodayistheday.com/news/news-board.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="每日見聞新聞時刻表，國際、台灣、科技、金融"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://tooooodayistheday.com/news/news-board.png"><meta property="og:type" content="article">
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="news.css?v=4">
+<link rel="stylesheet" href="board.css?v=4"><script src="board.js?v=4" defer></script><script src="news.js?v=4" defer></script></head>
+<body data-section="" data-version=""><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5X65M8DP" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript><a href="#main" class="skip">跳至內文</a>
+<header><div class="mast wrap"><a href="./" class="brand"><span class="brand-tiles" aria-hidden="true"><b>每</b><b>日</b><b>見</b><b>聞</b></span><span class="sr">每日見聞</span><span class="english">DAILY<br>NOTES</span></a>
+<form role="search" action="./"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input type="search" placeholder="搜尋標題、內文與關鍵字" name="q" aria-label="站內搜尋" maxlength="80"><button>搜尋</button></form>
+<a class="parent" href="../">日常的非常好奇 ↗</a></div>
+<div class="rule"><nav class="wrap"><div class="tabs"><a href="./?c=" class="" data-cat="">全部</a><a href="./?c=world" class="world" data-cat="world">國際</a><a href="./?c=taiwan" class="taiwan" data-cat="taiwan">台灣</a><a href="./?c=tech" class="tech" data-cat="tech">科技</a><a href="./?c=money" class="money" data-cat="money">金融</a></div>
+<a href="./" class="all-back">← 回到最新</a></nav></div></header>
+<main id="main" class="wrap"><style>
+.api-guide{max-width:900px;margin:36px auto 64px;line-height:1.8;overflow-wrap:anywhere}
+.api-guide h1{font-size:clamp(26px,5vw,42px)}.api-guide h2{margin:32px 0 12px;font-size:23px}
+.api-guide pre{padding:18px;background:#162b37;color:#ffec9f;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;font-size:15px;border-radius:8px}
+.api-guide ul{padding:0;list-style:none}.api-guide li{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-bottom:1px solid #ccc;padding:12px 0}
+.api-guide a{font:600 16px/1.7 monospace;color:#006860;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:640px){.api-guide li{grid-template-columns:1fr;gap:3px}}
+</style><article class="api-guide"><h1>每日見聞 API</h1>
+<p>用 GET 讀取國際、台灣、科技與金融的公開摘要。各期隨網站刊登同步更新，依刊登時間由新到舊，同一期按照原文順序排列。未收錄獨立關鍵字榜。</p>
+<h2>取得最新一期</h2><pre>curl -fsSL https://tooooodayistheday.com/news/api/v1/editions/latest.json</pre>
+<p>基底網址為 <code>https://tooooodayistheday.com/news/api/v1/</code>。公開唯讀，不需要金鑰。使用 UTF-8 JSON，所有路徑都要保留 .json。</p>
+<h2>直接點選試用</h2><ul><li><a href="api/v1/editions/latest.json">editions/latest.json</a><span>最新一期完整內容</span></li><li><a href="api/v1/news/latest.json">news/latest.json</a><span>最新一期的第一則，直接回傳物件</span></li><li><a href="api/v1/categories.json">categories.json</a><span>四個專題與各自的新聞則數</span></li><li><a href="api/v1/categories/taiwan/latest.json">categories/taiwan/latest.json</a><span>台灣最新一期</span></li><li><a href="api/v1/categories/world/latest.json">categories/world/latest.json</a><span>國際最新一期</span></li><li><a href="api/v1/categories/tech/latest.json">categories/tech/latest.json</a><span>科技最新一期</span></li><li><a href="api/v1/categories/money/latest.json">categories/money/latest.json</a><span>金融最新一期</span></li><li><a href="api/v1/categories/tech.json">categories/tech.json</a><span>科技全部歷史新聞，tech 可換其他分類代碼</span></li><li><a href="api/v1/dates/2027-01-01.json">dates/2027-01-01.json</a><span>指定一天，以台灣時間計算</span></li><li><a href="api/v1/editions.json">editions.json</a><span>全部刊期的目錄，每期有固定 id</span></li><li><a href="api/v1/editions/2027-01-01-money.json">editions/2027-01-01-money.json</a><span>指定刊期，檔名使用目錄中的 id</span></li><li><a href="api/v1/news.json">news.json</a><span>全部新聞，適合首次匯入或在本機搜尋</span></li></ul>
+<h2>串接與去重</h2><p>清單的 <code>data</code> 是陣列，<code>total</code> 是筆數，<code>next_cursor</code> 固定為 null。每次取回整份檔案，不支援查詢參數或游標分頁。日期或刊期不存在時，網站回傳 HTTP 404，請先檢查狀態碼。</p>
+<p>建議定時讀取 editions.json，再用新刊期的 id 取得各期全文，避免漏掉兩次同步之間的新內容。逐則以 id 去重，更新時比對 updated_at。published_date 是刊登日期，published_at 是含台灣時區的刊登時間。首次匯入歷史資料以刊登時間作為 updated_at。threads_url 缺少公開連結時為 null。</p>
+<h2>單則新聞範例</h2><pre>{
+  &quot;id&quot;: &quot;2027-01-01-money-n1&quot;,
+  &quot;edition_id&quot;: &quot;2027-01-01-money&quot;,
+  &quot;number&quot;: 1,
+  &quot;title&quot;: &quot;台股2026封關跌240點 收38835點&quot;,
+  &quot;summary&quot;: &quot;加權指數前一交易日失守3萬9千點、季K終止連六紅，外資單日賣超214億元、全年賣超3.5兆元；全年仍漲9871點、漲幅34%，櫃買指數收302.22點。&quot;,
+  &quot;url&quot;: &quot;https://tooooodayistheday.com/news/2027-01-01-money.html#n1&quot;,
+  &quot;category&quot;: &quot;money&quot;,
+  &quot;category_name&quot;: &quot;金融&quot;,
+  &quot;published_date&quot;: &quot;2027-01-01&quot;,
+  &quot;published_at&quot;: &quot;2027-01-01T17:00:00+08:00&quot;,
+  &quot;threads_url&quot;: null,
+  &quot;note&quot;: &quot;&quot;,
+  &quot;updated_at&quot;: &quot;2027-01-01T17:00:00+08:00&quot;
+}</pre>
+<p>url 可直接跳至對應新聞。摘要由 AI 協助整理，若要引用請核對原始報導。</p></article></main>
+<footer><div class="wrap"><b>每日見聞</b><p>以台灣時間收錄國際、台灣、科技與金融專題。內容由 AI 協助整理，舊聞保留當時說法，後續發展請查閱最新報導。</p>
+<a href="../editorial.html">編輯與更正</a><a href="../publisher.html">聯絡我們</a><a href="../privacy.html">隱私權</a></div></footer></body></html>
